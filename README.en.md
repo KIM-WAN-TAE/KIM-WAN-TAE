@@ -2,21 +2,33 @@
 
 # Wan Tae Kim <sub>김완태</sub>
 
-**Robotics · Robot Learning**　/　Mechanical, Robotics and Energy Engineering, Dongguk University
+**Robotics Software Engineer · Robot Perception and Imitation Learning**
 
-I build systems that connect perception to robot manipulation. On hardware, I work on synchronizing camera observations and motor commands. In simulation, I compare behavior across mirrored task layouts.
+Mechanical, Robotics and Energy Engineering, Dongguk University
 
-| [Hardware · ACT for dual-arm packing](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md) | [Simulation · K1 bimanual water pouring](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/README.en.md) |
-| :--- | :--- |
-| [![Physical grasping experiment](media/packing.gif)](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md) | [![K1 teacher trajectory replay in MuJoCo](media/pouring.gif)](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/README.en.md) |
-| **10 → 20 FPS** · Parallel leader and follower reads doubled the recording rate on the experimental rig. | **48 mirrored pairs · 96 demonstrations** · Collected paired training layouts around an 80 mL target. |
-| [Recording and policy switching](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py) · [Tests](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/tests/test_commands.py) | [PPO and DAPG](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/policy/pipeline.py) · [Dataset checks](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/validation/dataset.py) |
+I build perception and control software for robot manipulation. When a grasp becomes unreliable, I check what the camera can see and when the system records joint states and commands. On a custom dual-arm rig, this work **doubled the recording rate from 10 to 20 FPS**.
 
-<sub>Left, a physical grasping experiment. Right, a teacher demonstration replayed in MuJoCo. Open either preview for the full demo and evaluation conditions.</sub>
+[Project index](https://github.com/users/KIM-WAN-TAE/projects/1/views/1) · [Experiment board](https://github.com/users/KIM-WAN-TAE/projects/1/views/2) · [Verified work](https://github.com/users/KIM-WAN-TAE/projects/1/views/3)
 
-## 3D perception and grasp poses
+## Selected projects
 
-For the [SooMAC team project](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md), I fit block faces with RANSAC and aligned the PCA axis to a camera reference to prevent sign flips. For tools, I compared the two ends of each mask to distinguish handle from tip. [Block detection commit](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Tool orientation code](https://github.com/KIM-WAN-TAE/soomac2.0/blob/zeus_wt/src/vision_node/vision_node/tool_detect.py)
+### [Dual-arm manipulation with ACT](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md)
+
+I moved the overhead camera from 90° to 45° and added a close-up view to reduce gripper occlusion. After parallelizing leader and follower reads, I compared five action horizons at 20 FPS. **80 steps**, or four seconds of motion, gave the most stable grasps in this experiment.
+
+[Recording and policy switching](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py) · [Command tests](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/tests/test_commands.py) · [Hardware control](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/project/arm-control/README.en.md)
+
+### [SooMAC · 3D grasp poses for blocks and tools](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md)
+
+I used depth to fit the top face of each block and compared the shapes at both ends of a tool to locate its handle. The tool pose estimator succeeded in **18 of 20 trials**. In a separate block challenge, our team picked 24 of 41 blocks in five minutes, placing **second among eight teams**.
+
+[My vision nodes](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/README.en.md) · [Block detection commit](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Tool delivery system](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-tools/README.en.md)
+
+### [K1 · Bimanual water pouring in MuJoCo](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/README.en.md)
+
+I mirrored bottle and cup placements to compare both hands under matching conditions. From 161 attempts I selected **48 pairs of demonstrations, 96 in total**, where both sides met the 75–85 mL target. The dataset checker catches missing partners and out-of-range volumes before training.
+
+[Dataset checks](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/validation/dataset.py) · [PPO and DAPG training](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/policy/pipeline.py)
 
 ## Autonomous driving
 
@@ -39,13 +51,20 @@ On the MACARON vision team, I worked on camera and LiDAR perception for traffic 
 - [ROBOTIS documentation · merged PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136) · Documented the AI Worker screw-fastening task and GR00T N1.7 RL Token training with diagrams and videos.
 - [Aris ice cream system](https://github.com/addinedu-advance-3rd/aris-repo-4/tree/main/aris_pkg/aris_pkg) · Team project integrating a robot arm, vision and ordering UI over ROS 2. [Package contribution](https://github.com/addinedu-advance-3rd/aris-repo-4/commit/ca98009)
 
-## Awards and research
+## Awards and competitions
 
-| Year | Selected achievements |
-| --- | --- |
-| 2025 | Minister of Trade, Industry and Energy Award, ZEUS Robot Challenge · Grand Prize, Robotic System Competition |
-| 2025 | Top Prize, AIoT Capstone Design · Outstanding Paper Award, Korean intellectual property education research society |
-| 2024 | Fifth in qualifying and advanced to the final at the international student vehicle competition |
-| 2023 | Excellence Award, fifth place in the DACON news layout restoration hackathon |
+| Date | Event or organization | Result |
+| --- | --- | --- |
+| Nov 2025 | ZEUS Robot Challenge | **Minister of Trade, Industry and Energy Award** |
+| Nov 2025 | AIoT Capstone Design | Top Excellence Award |
+| Nov 2025 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
+| Jun 2025 | Robotic System Competition | **Grand Prize** |
+| Nov 2024 | International University Student Creative Vehicle Competition | Finalist · 5th of 42 in qualifying |
+| Dec 2023 | DACON News Article Layout Restoration Hackathon | Excellence Award · 5th of 120 |
+| Oct 2023 | Seoul Software Academy, Learning Mate | Excellence Award |
+| Nov 2021 | International University Student Creative Vehicle Competition | Silver Award |
 
-My collaborative research covers reinforcement learning for autonomous ship routing and hallucination reduction in intellectual property trial analysis with on-premises small language models.
+## Collaborative research
+
+- Reinforcement learning for autonomous ship routing
+- Reducing hallucinations in on-premises language models for intellectual property trial analysis
