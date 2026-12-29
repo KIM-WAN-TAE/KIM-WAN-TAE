@@ -2,19 +2,20 @@
 
 <p align="center">
   <strong>Robotics Software Engineer</strong><br>
-  Robot Learning &nbsp; / &nbsp; Vision &nbsp; / &nbsp; Manipulation<br>
+  Robot Learning &nbsp; / &nbsp; Manipulation &nbsp; / &nbsp; Autonomous Driving<br>
   <sub>Mechanical, Robotics and Energy Engineering · Dongguk University</sub>
 </p>
 
 <p align="center">
   <a href="#-robotis">ROBOTIS</a> ·
+  <a href="#-autonomous-driving">Autonomous driving</a> ·
   <a href="#-selected-projects">Projects</a> ·
   <a href="#-awards-and-competitions">Awards</a> ·
   <a href="#-research">Research</a> ·
   <a href="https://github.com/users/KIM-WAN-TAE/projects/1/views/2">Board</a>
 </p>
 
-I work on **the last few millimeters of a robot’s motion**. A drill bit can reach a screw and still slip. A gripper can turn a cap and leave it loose. I build perception, learning and control systems that follow the task through contact and release.
+I build perception and control systems for **robot arms and autonomous vehicles**. At ROBOTIS, I worked on the last few millimeters of a grasp. On the MACARON vision team, I worked on a different question at speed — where should the car go when a row of cones disappears?
 
 <p align="center">
   <code>Python</code> <code>C++</code> <code>ROS 2</code> <code>PyTorch</code> <code>MuJoCo</code> <code>Isaac Sim</code>
@@ -56,6 +57,19 @@ Pour and reseal<br>
 **In simulation** · I isolated [drill insertion](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#05--isolating-the-last-two-millimeters) in Isaac Sim and integrated [K1 walking and carrying](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#06--walking-to-a-box-and-handing-off-to-the-arms) in MuJoCo. For pouring, I designed rewards that accounted for whether the cap stayed on after release. On the same 20 unseen layouts, video review showed that the policy completed the task once with behavior cloning alone and 14 times with DAPG added.
 
 [**Read all seven engineering notes →**](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[Internship board](https://github.com/users/KIM-WAN-TAE/projects/1/views/5)　·　[Merged PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136)
+
+## 🏎 Autonomous driving
+
+**MACARON · Vision team**　 /　 Perception, decision-making and path planning
+
+Our team placed **5th out of 42 teams in qualifying** and advanced to the 2024 International University Student Creative Vehicle Competition final. We finished within the 2 min 25 s qualifying limit.
+
+| Field problem | My contribution | Implementation |
+| :--- | :--- | :--- |
+| **A row of cones disappears on a bend** | I selected the longer visible boundary and offset it along the local normal to recover the track centerline. | [LiDAR path planning](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/README.en.md) · [Geometry](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/track_geometry.py) |
+| **A stationary object appears to move** | I matched VLP-16 clusters to camera detections and used GPS and IMU data to account for the vehicle’s own motion before comparing frames. | [Sensor fusion](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/README.en.md) · [Sensor buffer](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/sensor_sync.py) |
+| **Traffic lights are hard to see** | I used two BRIO 4K cameras to reduce blind spots, varied lighting in the training data and checked signal colors inside YOLO boxes. | [Traffic light vision](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/README.en.md) · [YOLO labels](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/convert_labels.py) |
+| **A single detection can be misleading** | I tracked stop, straight and left-turn observations separately. When signal timing was uncertain, the vehicle followed the observed signal. | [Intersection logic](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/README.en.md) · [State updates](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/src/traffic/signal_state.py) |
 
 ## 🛠 Selected projects
 
@@ -114,30 +128,11 @@ I designed a reinforcement learning environment for autonomous ships and compare
 
 I also studied how to reduce hallucinations in on-premises language models used to analyze intellectual property cases.
 
-## 🔎 More engineering work
-
-<details>
-<summary><strong>Autonomous driving</strong> · Four MACARON projects</summary>
-
-On the MACARON vision team, I worked on camera and LiDAR perception for traffic lights, obstacles and cone tracks.
-
-| Project | Engineering problem | Implementation |
-| --- | --- | --- |
-| [Cone tracking](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/README.en.md) | Estimate a centerline from one visible boundary when the other disappears. | [RANSAC and offsets](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/track_geometry.py) |
-| [Sensor fusion](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/README.en.md) | Select timestamped GPS, IMU, camera and LiDAR samples despite out-of-order delivery. | [Sensor buffer](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/sensor_sync.py) |
-| [Traffic light vision](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/README.en.md) | Catch invalid boxes before training and classify color within the detected area. | [YOLO conversion](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/convert_labels.py) |
-| [Intersection decisions](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/README.en.md) | Accumulate stop, straight and left-turn evidence from a two-camera detector. | [State updates](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/src/traffic/signal_state.py) |
-
-</details>
-
-<details>
-<summary><strong>Language models and robot interfaces</strong> · ROS 2, Gemma 3 and Aris</summary>
+## 🔎 Language models and robot interfaces
 
 - **[ROS 2 tool assistant](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/README.en.md)** · Distinguish “M3” from “3 cm” and normalize Korean tool aliases into a [validated command](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/llm_node/llm_node/commands.py).
 - **[Gemma 3 for a temple guide](https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/README.en.md)** · [Mask prompt tokens](https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/supervision.py) for answer-only training, merge LoRA adapters and export a quantized GGUF model.
 - **[Aris ice cream system](https://github.com/addinedu-advance-3rd/aris-repo-4/tree/main/aris_pkg/aris_pkg)** · Helped integrate the arm, vision and ordering interface over ROS 2. [Package contribution](https://github.com/addinedu-advance-3rd/aris-repo-4/commit/ca98009)
-
-</details>
 
 ---
 
