@@ -8,6 +8,8 @@ Mechanical, Robotics and Energy Engineering, Dongguk University
 
 I build perception and control software for robot manipulation. When a grasp becomes unreliable, I check what the camera can see and when the system records joint states and commands. On a custom dual-arm rig, this work **doubled the recording rate from 10 to 20 FPS**.
 
+**Minister of Education Award** (2026) · **Minister of Trade, Industry and Energy Award** (2025) · [All 12 awards and competition results](#awards-and-competitions)
+
 [Project index](https://github.com/users/KIM-WAN-TAE/projects/1/views/1) · [Experiment board](https://github.com/users/KIM-WAN-TAE/projects/1/views/2) · [Verified work](https://github.com/users/KIM-WAN-TAE/projects/1/views/3)
 
 ## Selected projects
@@ -55,7 +57,11 @@ On the MACARON vision team, I worked on camera and LiDAR perception for traffic 
 
 | Date | Event or organization | Result |
 | --- | --- | --- |
-| Nov 2025 | ZEUS Robot Challenge | **Minister of Trade, Industry and Energy Award** |
+| Aug 2026 | Accreditation Board for Engineering Education of Korea | **Minister of Education Award** |
+| Jul 2026 | Institute of Control, Robotics and Systems | **Undergraduate Paper Award** · [Dual-arm packaging research](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md) |
+| Jun 2026 | Mechanical Engineering Capstone Design Fair | Top Excellence Award |
+| May 2026 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
+| Nov 2025 | [ZEUS Robot Challenge](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md) | **Minister of Trade, Industry and Energy Award** |
 | Nov 2025 | AIoT Capstone Design | Top Excellence Award |
 | Nov 2025 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
 | Jun 2025 | Robotic System Competition | **Grand Prize** |
@@ -64,7 +70,8 @@ On the MACARON vision team, I worked on camera and LiDAR perception for traffic 
 | Oct 2023 | Seoul Software Academy, Learning Mate | Excellence Award |
 | Nov 2021 | International University Student Creative Vehicle Competition | Silver Award |
 
-## Collaborative research
+## Research and presentations
 
-- Reinforcement learning for autonomous ship routing
+- **2026 · First author** · Presented research on combining ACT imitation learning and MoveIt 2 motion planning for cosmetics packaging with a dual-arm robot using cycloidal reducers at the Institute of Control, Robotics and Systems.
+- **2025 · First author** · Presented work on reinforcement learning for optimal routing of autonomous ships at ACK 2025.
 - Reducing hallucinations in on-premises language models for intellectual property trial analysis
