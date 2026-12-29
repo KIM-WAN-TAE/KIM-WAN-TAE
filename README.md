@@ -12,7 +12,7 @@ runtime, experiments, and reproduction instructions.
 
 | Repository | Focus |
 | --- | --- |
-| [k1-mujoco-fetchman-xr1](https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1) | FetchMan locomotion and XR-1 bimanual box handling in MuJoCo |
+| [k1-mujoco-fetchman-xr1](https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1) | FetchMan locomotion and XR-1 bimanual box handling in MuJoCo · original implementation in [Cyclo `feature/k1-fetchman-xr1`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/k1-fetchman-xr1) |
 | [k1-mujoco-water-pouring](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring) | Bimanual water-pouring simulation with PPO and DAPG |
 | [dual-arm-act-packing](https://github.com/KIM-WAN-TAE/dual-arm-act-packing) | ACT imitation learning for dual-arm packing |
 | [soomac2.0](https://github.com/KIM-WAN-TAE/soomac2.0) | RGB-D grasp-pose estimation for blocks and tools |
@@ -21,12 +21,24 @@ runtime, experiments, and reproduction instructions.
 
 | Repository | Focus |
 | --- | --- |
-| [f2-screw-insertion](https://github.com/KIM-WAN-TAE/f2-screw-insertion) | F2 drill approach planning with 11 insertion paths |
-| [sg2-screw-insertion](https://github.com/KIM-WAN-TAE/sg2-screw-insertion) | SG2 relative teleoperation and TT-RTC timing |
+| [f2-screw-insertion](https://github.com/KIM-WAN-TAE/f2-screw-insertion) | F2 full task flow: command initialization, waypoint UI, curve/joint planning, 11 trajectories, offline validation, and learning/inference integration · [task README](https://github.com/KIM-WAN-TAE/f2-screw-insertion#full-task-scope-and-code-map) |
+| [sg2-screw-insertion](https://github.com/KIM-WAN-TAE/sg2-screw-insertion) | SG2 full control flow: command arbitration, relative teleoperation, TT-RTC timing, waypoint planning, operator handoff, watchdog recovery, and tests · [task README](https://github.com/KIM-WAN-TAE/sg2-screw-insertion#full-task-scope-and-code-map) |
 | [ros2-tool-assistant](https://github.com/KIM-WAN-TAE/ros2-tool-assistant) | Korean voice/web commands translated into ROS 2 actions |
 
 `f2-screw-insertion` and `sg2-screw-insertion` share the `waypoint_telep`
 foundation, but retain separate robot-specific adapters and configuration.
+
+## Directly authored work in upstream branches
+
+The following branches are part of the portfolio even though their repositories
+are forks of ROBOTIS upstream projects. They preserve the original task context
+that is not visible from the standalone portfolio repositories alone.
+
+| Task | AI Worker | Cyclo Intelligence | Contribution |
+| --- | --- | --- | --- |
+| Drill screw insertion · SG2 | [`rl_intern_sg2`](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) | [`feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | SG2 control updates, camera zoom, relative teleoperation, command arbitration, watchdog recovery, and waypoint timing |
+| Drill screw insertion · F2 | [`rl_intern`](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern) | [`feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | Waypoint planning UI, packing initial pose, TT-RTC inference, RLT training, and camera previews |
+| FetchMan + XR-1 locomotion and arm control | — | [`feature/k1-fetchman-xr1`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/k1-fetchman-xr1) | K1 FetchMan and XR-1 training, state conversion, MuJoCo simulation, and Case 02 walkthrough |
 
 ## Autonomous driving and perception
 
@@ -50,8 +62,6 @@ current portfolio projects.
 
 | Repository | Note |
 | --- | --- |
-| [ai_worker](https://github.com/KIM-WAN-TAE/ai_worker) | Fork |
-| [cyclo_intelligence](https://github.com/KIM-WAN-TAE/cyclo_intelligence) | Fork |
 | [docs](https://github.com/KIM-WAN-TAE/docs) | Fork |
 | [carla](https://github.com/KIM-WAN-TAE/carla) | Fork |
 
@@ -59,6 +69,9 @@ current portfolio projects.
 
 - `waypoint_telep` is intentionally maintained in the F2 and SG2 repositories
   because the common planner is paired with different hardware adapters.
+- `ai_worker` and `cyclo_intelligence` are upstream forks, but the branches
+  listed above contain directly authored task work and are part of this
+  portfolio.
 - Common behavior should be changed in both implementations only when the
   interface is compatible; robot-specific configuration stays local.
 - Exact duplicate files inside a single experiment are treated as generated
