@@ -20,6 +20,8 @@ The team counted a trial as successful only when the screw was fastened. The bas
 
 I also documented the training and evaluation procedure in the [ROBOTIS technical story](https://github.com/ROBOTIS-GIT/docs/blob/f222deab7546f659c06043b4a40df101dfa8d4f1/docusaurus/technical-story/ai-worker-gr00t-rl-training.mdx), merged in [PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136).
 
+[SG2 operator handoff](https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/main/README.en.md) · [F2 insertion trajectories](https://github.com/KIM-WAN-TAE/f2-screw-insertion/blob/main/README.en.md)
+
 ### 02 · From navigation to grasping
 
 **Two physical robots · ROS 2 · Nav2 · Behavior Trees · Open-RMF**
@@ -46,6 +48,8 @@ A controller can already be executing part of a motion when the next prediction 
 
 For a 32-step prediction with six committed actions, the learning objective covers the remaining 26 steps. I verified the saved model against the tuned weights. All **494 tensors** matched after reload, and **72 software tests** passed for TT-RTC behavior. These counts describe software checks.
 
+[Replay a 30 ms inference gap at 100 and 200 Hz](https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/main/replay_timing.py)
+
 ## Simulation
 
 ### 05 · Isolating the last two millimeters
@@ -68,6 +72,8 @@ I connected visual approach planning, walking and two-arm manipulation. The appr
 | Stationary box, 10 integrated trials | **10** reached the shelf, **9** lifted the box, **5** carried it and **3** completed placement. |
 
 The largest loss occurred between lifting and carrying. That made grip retention during walking the next issue to investigate. The two tests used different scenarios and success criteria.
+
+[K1 source, Case 02 video and offline checks](https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/main/README.en.md) · [Per-trial outcomes](https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/main/results/cases.csv)
 
 ### 07 · Pouring water and resealing the bottle
 

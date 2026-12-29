@@ -6,7 +6,16 @@
 
 ## ROBOTIS · Internship
 
-[AI Worker & K1 · Seven engineering notes](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[Project board](https://github.com/users/KIM-WAN-TAE/projects/1/views/5)　·　[Open-source contribution](https://github.com/ROBOTIS-GIT/docs/pull/136)
+<table>
+<thead><tr><th align="left" width="225">Repository</th><th align="left" width="480">Focus</th><th width="104">Docs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/KIM-WAN-TAE/sg2-screw-insertion"><strong>SG2 screw insertion</strong></a></td><td>Relative teleoperation and policy timing</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/main/README.en.md">Guide ↗</a></td></tr>
+<tr><td><a href="https://github.com/KIM-WAN-TAE/f2-screw-insertion"><strong>F2 screw insertion</strong></a></td><td>11 drill paths with a shared 20 mm stroke</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/f2-screw-insertion/blob/main/README.en.md">Guide ↗</a></td></tr>
+<tr><td><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1"><strong>K1 FetchMan + XR-1</strong></a></td><td>Walking and two-arm box handling in MuJoCo</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/main/README.en.md">Guide ↗</a></td></tr>
+</tbody>
+</table>
+
+[Seven engineering notes](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[Project board](https://github.com/users/KIM-WAN-TAE/projects/1/views/5)　·　[Open-source contribution](https://github.com/ROBOTIS-GIT/docs/pull/136)
 
 ## Robotics and AI
 
