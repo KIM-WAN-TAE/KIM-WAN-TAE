@@ -1,40 +1,51 @@
 <p><picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="media/profile-small-dark.svg">
+  <source media="(max-width: 767px)" srcset="media/profile-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/profile-dark.svg">
-  <img alt="Wan Tae Kim · Robotics Software Engineer" src="media/profile.svg">
+  <img alt="Wan Tae Kim · Robotics Software Engineer | SG2 controller replay at 100 Hz with a 30 ms gap" src="media/profile.svg">
 </picture></p>
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/physical-ai-dark.svg">
-  <img alt="01 · Physical AI" src="media/physical-ai.svg">
-</picture></h3>
+### ROBOTIS internship · Screw insertion
 
-- **[ROBOTIS internship · SG2][sg2]** — Interpolated 15 Hz policy outputs for 100 Hz arm control during screw insertion.
-- **[Dual-arm packing][act]** — Raised the ACT recording rate from **10 to 20 FPS** by reading actions and observations in parallel.
-- **[K1 humanoid][k1]** — Mapped **23 joints** between walking and grasping controllers in MuJoCo.
-- **[K1 water pouring][pouring]** — Trained PPO and DAPG from the same starting policy learned from demonstrations.
+I interpolated 15 Hz policy outputs for [SG2’s 100 Hz controller][timing] and tested recovery after a [30 ms delay][replay]. For [F2][f2], I verified that 11 approach paths shared the same 20 mm insertion stroke.
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/robotics-dark.svg">
-  <img alt="02 · Robotics" src="media/robotics.svg">
-</picture></h3>
+### Physical AI · Learning and control
 
-- **[ZEUS grasping][blocks]** — Estimated block poses from depth images and [identified tool handles][tools] by comparing both ends.
-- **[ROS 2 tool assistant][assistant]** — Routed `12 cm` as a measurement and `M3` as a tool request.
+[Dual-arm packing][pack] — Doubled ACT recording from **10 to 20 FPS** by reading actions and observations in parallel.\
+[K1 box transport][carry] — Mapped 23 joints by name to switch from walking to grasping in MuJoCo.\
+[K1 water pouring][pour] — Initialized PPO and DAPG from the same policy trained on demonstrations.
 
-<h3><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/autonomous-driving-dark.svg">
-  <img alt="03 · Autonomous Driving" src="media/autonomous-driving.svg">
-</picture></h3>
+### Service robots · Robotics Bootcamp
 
-- **[Sensor fusion][fusion]** — Matched camera detections to LiDAR clusters to track objects as the vehicle moved.
-- **[Cone tracking][cones]** — Estimated the track centerline from a single visible row of cones.
+[Aris][aris] — Built a ROS 2 state machine for ice cream orders and [paused the arm][pause] when a hand came close.\
+[Storagy][storagy] — Used Nav2 for indoor delivery and ArUco markers to align the robot for pickup.
 
-[sg2]: https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/main/runtime/main_runtime/tt_rtc_timeline.py#L215-L264
-[act]: https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py#L803-L808
-[k1]: https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/main/robot_state.py#L20-L27
-[pouring]: https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/policy/pipeline.py#L119-L125
-[blocks]: https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect_node.py#L79-L104
-[tools]: https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py#L143-L194
-[assistant]: https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/llm_node/llm_node/ros2_chat_node.py#L93-L118
-[fusion]: https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/fusion_node.py#L193-L304
-[cones]: https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/track_geometry.py#L27-L46
+### Robot vision and language
+
+[ZEUS][blocks] — Estimated block poses from depth and identified [tool handles][zeus] by comparing both ends.\
+[Tool assistant][tools] — Routed measurements and tool requests to separate ROS 2 topics.\
+[Bongeunsa guide][guide] — Masked prompt tokens so Gemma 3 learned only from the guide’s answers.
+
+### Autonomous driving · MACARON
+
+[Sensor fusion][fusion] — Corrected for vehicle motion when tracking objects with cameras and LiDAR.\
+[Traffic lights][lights] — Classified signal colors in HSV and [counted consecutive detections][signals] to filter flicker.\
+[Cone tracking][cones] — Estimated the track centerline from a single visible row of cones.
+
+[timing]: https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/5834e57d7010d2f74cd6dd44196902f5a451bf86/runtime/main_runtime/tt_rtc_timeline.py#L215-L264
+[replay]: https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/5834e57d7010d2f74cd6dd44196902f5a451bf86/replay_timing.py#L7-L38
+[f2]: https://github.com/KIM-WAN-TAE/f2-screw-insertion/blob/ef6488ed9510d86613fbe9cec10312f514d7493e/verify_path.py#L24-L54
+[pack]: https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/a9437c99c367822e8cd94e6d0411f033b66e1c94/src/dual_arm/scripts/lerobot_record.py#L799-L816
+[carry]: https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/aac5b88550caa3bb7e0df60f707176efed671fd9/robot_state.py#L10-L27
+[pour]: https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/4f3203fb19457296967b85a16acf8c485e25d807/policy/pipeline.py#L119-L130
+[aris]: https://github.com/addinedu-advance-3rd/aris-repo-4/blob/bda747275834423c3b8a5dcb28a605c00573eab0/aris_pkg/aris_pkg/main/main_process.py#L453-L485
+[pause]: https://github.com/addinedu-advance-3rd/aris-repo-4/blob/bda747275834423c3b8a5dcb28a605c00573eab0/aris_pkg/aris_pkg/main/main_process.py#L380-L394
+[storagy]: https://github.com/addinedu-advance-3rd/storagy_4#readme
+[blocks]: https://github.com/KIM-WAN-TAE/soomac2.0/blob/a520a4f2e1e5291635126831accaa8d7875ba59d/src/vision_node/vision_node/block_detect_node.py#L79-L104
+[zeus]: https://github.com/KIM-WAN-TAE/soomac2.0/blob/a520a4f2e1e5291635126831accaa8d7875ba59d/src/vision_node/vision_node/tool_detect.py#L143-L194
+[tools]: https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/8d9100ce3161519e8e50a1820127c1c70a69c983/llm_node/llm_node/ros2_chat_node.py#L93-L118
+[guide]: https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/24c6046bf32c088e6a33e4aa875cf35f8c11281c/supervision.py#L4-L10
+[fusion]: https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/0734ad50b599207b5cf2971c0f4c00f423d7977d/fusion_node.py#L193-L304
+[lights]: https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/dd5c132e73d1308dccdb27099dcfea3a367ecdb1/color_bgr2hsv_detect.py#L7-L29
+[signals]: https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/a4a91b2613d8e55767268be88d223c108b90f6bc/src/traffic/signal_state.py#L4-L12
+[cones]: https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/5078e93f2d3386376935c27727d257d37ba72750/track_geometry.py#L27-L46
