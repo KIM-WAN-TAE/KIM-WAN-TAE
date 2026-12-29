@@ -53,9 +53,9 @@ Pour and reseal<br>
 
 **In training** · I tuned [GR00T N1.7 across three cameras](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#03--grounding-a-task-in-three-camera-views) to find the requested object and tested [TT-RTC](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#04--keeping-actions-continuous-through-inference-delay) to keep new predictions from overwriting committed actions.
 
-**In simulation** · I isolated [drill insertion](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#05--isolating-the-last-two-millimeters) in Isaac Sim and integrated [K1 walking and carrying](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#06--walking-to-a-box-and-handing-off-to-the-arms) in MuJoCo. For pouring, I designed rewards that accounted for whether the cap stayed on after release. In a video review of 20 unseen layouts, behavior cloning completed 1 trial and adding DAPG raised that to 14.
+**In simulation** · I isolated [drill insertion](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#05--isolating-the-last-two-millimeters) in Isaac Sim and integrated [K1 walking and carrying](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#06--walking-to-a-box-and-handing-off-to-the-arms) in MuJoCo. For pouring, I designed rewards that accounted for whether the cap stayed on after release. On the same 20 unseen layouts, video review showed that the policy completed the task once with behavior cloning alone and 14 times with DAPG added.
 
-[**Read all seven engineering notes →**](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[ROBOTIS technical story · merged PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136)
+[**Read all seven engineering notes →**](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[Internship board](https://github.com/users/KIM-WAN-TAE/projects/1/views/5)　·　[Merged PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136)
 
 ## 🛠 Selected projects
 
@@ -63,7 +63,7 @@ Pour and reseal<br>
 
 `Hardware` `LeRobot` `Imitation learning`　 **10 → 20 FPS**
 
-The gripper hid the object just before contact. I moved the overhead camera from 90° to 45°, added a close-up view and doubled the recording rate by reading the leader and follower in parallel. Of five action horizons, 80 steps gave the most stable grasps in this experiment.
+I built a dual-arm robot for cosmetics packaging. The gripper hid the object just before contact. I moved the overhead camera from 90° to 45°, added a close-up view and doubled the recording rate by reading the leader and follower in parallel. Of five action horizons, 80 steps gave the most stable grasps in this experiment.
 
 [Recording and policy switching](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py) · [Command tests](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/tests/test_commands.py) · [Hardware control](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/project/arm-control/README.en.md)
 
@@ -71,7 +71,7 @@ The gripper hid the object just before contact. I moved the overhead camera from
 
 `Team lead` `ROS 2` `RGB-D`　 **18/20 tool poses**
 
-I used RANSAC to fit the top face of each block and compared the two ends of a tool to locate its handle. In the separate block challenge, our team picked 24 of 41 blocks in five minutes and placed second among eight teams.
+I led the robot arm team. I used RANSAC to fit each block’s top face and compared the two ends of each tool to locate its handle. In the separate block challenge, our team picked 24 of 41 blocks in five minutes and placed second among eight teams.
 
 [My vision nodes](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/README.en.md) · [Block detection commit](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Tool delivery system](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-tools/README.en.md)
 
