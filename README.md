@@ -2,17 +2,12 @@
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="media/profile-small-dark.svg">
   <source media="(max-width: 767px)" srcset="media/profile-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/profile-dark.svg">
-  <img alt="Wan Tae Kim · Robotics Software Engineer | SG2 controller replay at 100 Hz with a 30 ms gap" src="media/profile.svg">
+  <img alt="Wan Tae Kim · Robotics Software Engineer" src="media/profile.svg">
 </picture></p>
 
-### Physical AI · IL + RL
+### Physical AI · Imitation learning
 
-**ROBOTIS internship · Screw insertion**\
-I collected demonstrations for [imitation learning][il] and integrated a policy refined with [reinforcement learning][rl]. For [SG2][timing], I interpolated 15 Hz actions at 100 Hz and tested [30 ms delay recovery][replay]. For [F2][f2], I verified a common 20 mm insertion stroke across 11 approach paths.
-
-[Dual-arm packing][pack] — Doubled ACT recording from **10 to 20 FPS** by reading actions and observations in parallel.\
-[K1 box transport][carry] — Mapped 23 joints by name to switch from walking to grasping in MuJoCo.\
-[K1 water pouring][pour] — Initialized PPO and DAPG from the same policy trained on demonstrations.
+[Dual-arm packing][pack] — Raised ACT recording from **10 to 20 FPS** by reading actions and observations in parallel.
 
 ### Service robots · Robotics Bootcamp
 
@@ -31,14 +26,7 @@ I collected demonstrations for [imitation learning][il] and integrated a policy 
 [Traffic lights][lights] — Classified signal colors in HSV and [counted consecutive detections][signals] to filter flicker.\
 [Cone tracking][cones] — Estimated the track centerline from a single visible row of cones.
 
-[il]: https://github.com/KIM-WAN-TAE/cyclo_intelligence/blob/baab55c1799b48ff847c85696be0e37cc1ebeda4/cyclo_brain/algorithm/rl/rlt/stage2.py#L806-L857
-[rl]: https://github.com/KIM-WAN-TAE/cyclo_intelligence/blob/baab55c1799b48ff847c85696be0e37cc1ebeda4/cyclo_brain/algorithm/rl/rlt/stage2.py#L923-L978
-[timing]: https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/5834e57d7010d2f74cd6dd44196902f5a451bf86/runtime/main_runtime/tt_rtc_timeline.py#L215-L264
-[replay]: https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/5834e57d7010d2f74cd6dd44196902f5a451bf86/replay_timing.py#L7-L38
-[f2]: https://github.com/KIM-WAN-TAE/f2-screw-insertion/blob/ef6488ed9510d86613fbe9cec10312f514d7493e/verify_path.py#L24-L54
 [pack]: https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/a9437c99c367822e8cd94e6d0411f033b66e1c94/src/dual_arm/scripts/lerobot_record.py#L799-L816
-[carry]: https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/aac5b88550caa3bb7e0df60f707176efed671fd9/robot_state.py#L10-L27
-[pour]: https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/4f3203fb19457296967b85a16acf8c485e25d807/policy/pipeline.py#L119-L130
 [aris]: https://github.com/addinedu-advance-3rd/aris-repo-4/blob/bda747275834423c3b8a5dcb28a605c00573eab0/aris_pkg/aris_pkg/main/main_process.py#L453-L485
 [pause]: https://github.com/addinedu-advance-3rd/aris-repo-4/blob/bda747275834423c3b8a5dcb28a605c00573eab0/aris_pkg/aris_pkg/main/main_process.py#L380-L394
 [storagy]: https://github.com/addinedu-advance-3rd/storagy_4#readme
