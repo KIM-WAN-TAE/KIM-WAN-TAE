@@ -1,77 +1,148 @@
-**한국어** · [English](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)
+<h1 align="center">Wan Tae Kim</h1>
 
-# 김완태 <sub>Wan Tae Kim</sub>
+<p align="center">
+  <strong>Robotics Software Engineer</strong><br>
+  Robot Learning &nbsp; / &nbsp; Vision &nbsp; / &nbsp; Manipulation<br>
+  <sub>Mechanical, Robotics and Energy Engineering · Dongguk University</sub>
+</p>
 
-**로봇 소프트웨어 엔지니어 · 로봇 비전과 모방학습**
+<p align="center">
+  <a href="#-robotis">ROBOTIS</a> ·
+  <a href="#-selected-projects">Projects</a> ·
+  <a href="#-awards-and-competitions">Awards</a> ·
+  <a href="#-research">Research</a> ·
+  <a href="https://github.com/users/KIM-WAN-TAE/projects/1/views/2">Board</a>
+</p>
 
-동국대학교 기계로봇에너지공학과
+I work on **the last few millimeters of a robot’s motion**. A drill bit can reach a screw and still slip. A gripper can turn a cap and leave it loose. I build perception, learning and control systems that follow the task through contact and release.
 
-로봇이 물체를 보고 집어 옮기는 데 필요한 인식과 제어 소프트웨어를 만듭니다. 파지가 흔들릴 때는 카메라에 물체가 어떻게 보이는지, 관절 상태와 조작 명령이 언제 기록되는지부터 확인합니다. 직접 만든 양팔 로봇에서는 이 과정을 거쳐 **데이터 수집 속도를 10 FPS에서 20 FPS로 높였습니다.**
+<p align="center">
+  <code>Python</code> <code>C++</code> <code>ROS 2</code> <code>PyTorch</code> <code>MuJoCo</code> <code>Isaac Sim</code>
+</p>
 
-**교육부 장관상**(2026) · **산업통상자원부 장관상**(2025) · [수상 및 대회 기록 12건](#수상-및-대회-기록)
+<p align="center"><strong>Minister of Education Award</strong> <sub>2026</sub>　·　<strong>Minister of Trade, Industry and Energy Award</strong> <sub>2025</sub></p>
 
-[프로젝트 한눈에 보기](https://github.com/users/KIM-WAN-TAE/projects/1/views/1) · [실험 보드](https://github.com/users/KIM-WAN-TAE/projects/1/views/2) · [검증 기록](https://github.com/users/KIM-WAN-TAE/projects/1/views/3)
+## 🦾 ROBOTIS
 
-## 대표 프로젝트
+**Robotics Intern** · AI Worker & K1 · Jul–Dec 2026
 
-### [양팔 로봇 · ACT 모방학습](https://github.com/KIM-WAN-TAE/dual-arm-act-packing)
+<table width="100%">
+<tr>
+<td align="center" width="270" valign="top">
+<sub>AI WORKER</sub><br>
+<strong>10.4% → 60.4%</strong><br>
+Fastening<br>
+<a href="https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#01--bimanual-screw-fastening">Team trials ↗</a>
+</td>
+<td align="center" width="270" valign="top">
+<sub>TWO ROBOTS</sub><br>
+<strong>10 consecutive</strong><br>
+missions<br>
+<a href="https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#02--from-navigation-to-grasping">Nav2 + BT ↗</a>
+</td>
+<td align="center" width="270" valign="top">
+<sub>K1 · MUJOCO</sub><br>
+<strong>5% → 70%</strong><br>
+Pour and reseal<br>
+<a href="https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#07--pouring-water-and-resealing-the-bottle">DAPG ↗</a>
+</td>
+</tr>
+</table>
 
-그리퍼가 물체를 가리는 순간을 줄이기 위해 상단 카메라를 90°에서 45°로 옮기고 손끝 시점을 추가했습니다. 리더의 명령과 팔로워의 관측을 병렬로 읽도록 수집 코드를 바꾼 뒤, 같은 20 FPS에서 행동 묶음 길이 다섯 가지를 비교했습니다. 이 파지 실험에서는 4초 분량인 **80스텝**이 가장 안정적이었습니다.
+**On hardware** · I collected demonstrations and integrated the fastening policy. Our team went from 5 to 29 successful fastenings in 48 trials per condition. For transport and collection, I used Nav2 and behavior trees to wait for a stable base before moving the arm.
 
-[데이터 수집과 정책 교체](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py) · [명령 처리 테스트](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/tests/test_commands.py) · [하드웨어 제어](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/tree/project/arm-control)
+**In training** · I tuned [GR00T N1.7 across three cameras](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#03--grounding-a-task-in-three-camera-views) to find the requested object and tested [TT-RTC](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#04--keeping-actions-continuous-through-inference-delay) to keep new predictions from overwriting committed actions.
 
-### [SooMAC · 블록과 공구의 3D 파지 자세 추정](https://github.com/KIM-WAN-TAE/soomac2.0)
+**In simulation** · I isolated [drill insertion](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#05--isolating-the-last-two-millimeters) in Isaac Sim and integrated [K1 walking and carrying](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md#06--walking-to-a-box-and-handing-off-to-the-arms) in MuJoCo. For pouring, I designed rewards that accounted for whether the cap stayed on after release. In a video review of 20 unseen layouts, behavior cloning completed 1 trial and adding DAPG raised that to 14.
 
-블록은 깊이 영상에서 윗면을 추정하고, 공구는 양 끝의 형상을 비교해 손잡이 방향을 구했습니다. 공구 자세 추정 실험에서는 **20회 중 18회** 올바른 자세를 얻었습니다. 별도의 블록 공통 미션에서는 팀이 5분 동안 41개 중 24개를 집어 **8팀 중 2위**를 기록했습니다.
+[**Read all seven engineering notes →**](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[ROBOTIS technical story · merged PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136)
 
-[제가 구현한 비전 노드](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision) · [블록 검출 커밋](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [공구 전달 시스템](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-tools)
+## 🛠 Selected projects
 
-### [K1 · MuJoCo 양손 물 따르기](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring)
+### `01`　[Dual-arm packing with ACT](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md)
 
-오른손과 왼손의 결과를 같은 조건에서 비교하려고 병과 컵의 배치를 좌우로 뒤집어 짝을 만들었습니다. 161회 시도에서 양쪽 모두 목표 범위인 75–85 mL를 충족한 **48쌍, 시범 96개**를 선별했습니다. 학습 전에 짝이 빠졌거나 부피 기준을 벗어난 데이터를 자동으로 검사합니다.
+`Hardware` `LeRobot` `Imitation learning`　 **10 → 20 FPS**
 
-[시범 검증](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/validation/dataset.py) · [PPO와 DAPG 학습](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/policy/pipeline.py)
+The gripper hid the object just before contact. I moved the overhead camera from 90° to 45°, added a close-up view and doubled the recording rate by reading the leader and follower in parallel. Of five action horizons, 80 steps gave the most stable grasps in this experiment.
 
-## 자율주행 인지와 경로 계획
+[Recording and policy switching](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/src/dual_arm/scripts/lerobot_record.py) · [Command tests](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/tests/test_commands.py) · [Hardware control](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/project/arm-control/README.en.md)
 
-MACARON 비전팀에서 카메라와 LiDAR를 활용해 신호등, 장애물, 라바콘을 인식하고 주행 판단에 연결했습니다.
+### `02`　[SooMAC · Grasp poses for blocks and tools](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md)
 
-| 프로젝트 | 해결한 문제 | 구현 |
+`Team lead` `ROS 2` `RGB-D`　 **18/20 tool poses**
+
+I used RANSAC to fit the top face of each block and compared the two ends of a tool to locate its handle. In the separate block challenge, our team picked 24 of 41 blocks in five minutes and placed second among eight teams.
+
+[My vision nodes](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/README.en.md) · [Block detection commit](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Tool delivery system](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-tools/README.en.md)
+
+### `03`　[K1 · Bimanual water pouring](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/README.en.md)
+
+`MuJoCo` `PPO` `DAPG`　 **48 mirrored pairs**
+
+To compare both hands under matched conditions, I mirrored bottle and cup placements. From 161 attempts, I kept 96 teacher demonstrations where both sides of each pair met the 75–85 mL target. The public dataset checker flags missing partners and out-of-range pours.
+
+[Dataset checks](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/validation/dataset.py) · [PPO and DAPG training](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/policy/pipeline.py)
+
+## 🏆 Awards and competitions
+
+**11 awards and one competition final** · 2021–2026
+
+| Date | Event or organization | Result |
 | --- | --- | --- |
-| [라바콘 트랙](https://github.com/KIM-WAN-TAE/lidar-cone-tracking) | 한쪽 경계가 끊긴 구간에서 남은 경계의 법선 방향으로 중앙 경로 추정 | [RANSAC과 경로 계산](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/track_geometry.py) |
-| [센서 융합](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion) | 카메라·LiDAR·GPS·IMU의 도착 순서가 달라도 최신 시점의 샘플 선택 | [센서 버퍼](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/sensor_sync.py) |
-| [신호등 인식](https://github.com/KIM-WAN-TAE/traffic-light-vision) | 라벨 좌표 오류를 학습 전에 검출하고 박스 안에서 신호 색상 판별 | [YOLO 변환기](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/convert_labels.py) |
-| [교차로 판단](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission) | 두 카메라의 검출 결과에서 정지·직진·좌회전 관측을 따로 누적 | [상태 전이](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/src/traffic/signal_state.py) |
+| Aug 2026 | Accreditation Board for Engineering Education of Korea | **Minister of Education Award** |
+| Jul 2026 | Institute of Control, Robotics and Systems | **Undergraduate Paper Award** · [Dual-arm packaging research](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md) |
+| Jun 2026 | Mechanical Engineering Capstone Design Fair | Top Excellence Award |
+| May 2026 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
+| Nov 2025 | [ZEUS Robot Challenge](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md) | **Minister of Trade, Industry and Energy Award** |
+| Nov 2025 | AIoT Capstone Design | Top Excellence Award |
+| Nov 2025 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
+| Jun 2025 | Robotic System Competition | **Grand Prize** |
+| Nov 2024 | International University Student Creative Vehicle Competition | Finalist · 5th of 42 in qualifying |
+| Dec 2023 | DACON News Article Layout Restoration Hackathon | Excellence Award · 5th of 120 |
+| Oct 2023 | Seoul Software Academy, Learning Mate | Excellence Award |
+| Nov 2021 | International University Student Creative Vehicle Competition | Silver Award |
 
-## 언어 모델과 로봇 인터페이스
+## 📚 Research
 
-- **[ROS 2 공구 전달 도우미](https://github.com/KIM-WAN-TAE/ros2-tool-assistant)** · “M3”와 “3 cm”를 서로 다른 입력으로 처리합니다. 한국어 공구 별칭과 작업 구역을 [공통 명령 형식](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/llm_node/llm_node/commands.py)으로 변환합니다.
-- **[봉은사 안내 로봇용 Gemma 3](https://github.com/KIM-WAN-TAE/gemma-lora-gguf)** · 답변 토큰만 학습하도록 [질문을 마스킹](https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/supervision.py)하고 LoRA 어댑터 병합과 GGUF 변환을 연결했습니다.
+**2026　 /　 First author · Undergraduate Paper Award**
 
-## 협업과 오픈소스
+I combined ACT imitation learning and MoveIt 2 motion planning for cosmetics packaging on a dual-arm robot with cycloidal reducers. I presented this work at the Institute of Control, Robotics and Systems.
 
-- [ROBOTIS 기술 문서 기여 · 병합된 PR #136](https://github.com/ROBOTIS-GIT/docs/pull/136)　AI Worker의 나사 체결 작업과 GR00T N1.7 RL Token 학습 과정을 도표와 시연 영상으로 정리했습니다.
-- [Aris 아이스크림 제조 시스템](https://github.com/addinedu-advance-3rd/aris-repo-4/tree/main/aris_pkg/aris_pkg)　로봇팔과 비전, 주문 화면을 ROS 2로 연결한 팀 프로젝트입니다. [패키지 기여 기록](https://github.com/addinedu-advance-3rd/aris-repo-4/commit/ca98009)
+**2025　 /　 First author · ACK 2025**
 
-## 수상 및 대회 기록
+I designed a reinforcement learning environment for autonomous ships and compared agents on their ability to find safe, efficient routes.
 
-| 시기 | 대회·기관 | 결과 |
+I also studied how to reduce hallucinations in on-premises language models used to analyze intellectual property cases.
+
+## 🔎 More engineering work
+
+<details>
+<summary><strong>Autonomous driving</strong> · Four MACARON projects</summary>
+
+On the MACARON vision team, I worked on camera and LiDAR perception for traffic lights, obstacles and cone tracks.
+
+| Project | Engineering problem | Implementation |
 | --- | --- | --- |
-| 2026.08 | 한국공학교육인증원 | **교육부 장관상** |
-| 2026.07 | 제어로봇시스템학회 | **학부생 논문상** · [양팔 로봇 패키징 연구](https://github.com/KIM-WAN-TAE/dual-arm-act-packing) |
-| 2026.06 | Mechanical Engineering Capstone Design Fair | 최우수상 |
-| 2026.05 | 한국지식재산교육연구회 | 우수논문상 |
-| 2025.11 | [제우스 로봇 챌린지](https://github.com/KIM-WAN-TAE/soomac2.0) | **산업통상자원부 장관상** |
-| 2025.11 | AIOT 창의적 종합 설계 | 최우수상 |
-| 2025.11 | 한국지식재산교육연구회 | 우수논문상 |
-| 2025.06 | Robotic System Competition | **대상** |
-| 2024.11 | 국제 대학생 창작 자동차 경진대회 | 본선 진출 · 예선 42팀 중 5위 |
-| 2023.12 | DACON 뉴스 기사 레이아웃 복구 해커톤 | 우수상 · 120팀 중 5위 |
-| 2023.10 | 청년취업사관학교 러닝메이트 | 우수상 |
-| 2021.11 | 국제 대학생 창작 자동차 경진대회 | 은상 |
+| [Cone tracking](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/README.en.md) | Estimate a centerline from one visible boundary when the other disappears. | [RANSAC and offsets](https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/track_geometry.py) |
+| [Sensor fusion](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/README.en.md) | Select timestamped GPS, IMU, camera and LiDAR samples despite out-of-order delivery. | [Sensor buffer](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/sensor_sync.py) |
+| [Traffic light vision](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/README.en.md) | Catch invalid boxes before training and classify color within the detected area. | [YOLO conversion](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/convert_labels.py) |
+| [Intersection decisions](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/README.en.md) | Accumulate stop, straight and left-turn evidence from a two-camera detector. | [State updates](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/src/traffic/signal_state.py) |
 
-## 논문 발표 및 연구
+</details>
 
-- **2026 · 제1저자**　「사이클로이드 감속기 기반 양팔로봇의 ACT-MoveIt2 융합 제어 및 패키징 공정 응용」을 제어로봇시스템학회에서 발표했습니다. 화장품 포장 작업에 ACT 모방학습과 MoveIt 2 경로 계획을 함께 적용했습니다.
-- **2025 · 제1저자**　「강화학습 기반 자율운항선박의 최적항로 생성 연구」를 ACK 2025에서 발표했습니다.
-- 온프레미스 소형 언어 모델을 이용한 지식재산 심판 분석과 환각 저감
+<details>
+<summary><strong>Language models and robot interfaces</strong> · ROS 2, Gemma 3 and Aris</summary>
+
+- **[ROS 2 tool assistant](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/README.en.md)** · Distinguish “M3” from “3 cm” and normalize Korean tool aliases into a [validated command](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/llm_node/llm_node/commands.py).
+- **[Gemma 3 for a temple guide](https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/README.en.md)** · [Mask prompt tokens](https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/supervision.py) for answer-only training, merge LoRA adapters and export a quantized GGUF model.
+- **[Aris ice cream system](https://github.com/addinedu-advance-3rd/aris-repo-4/tree/main/aris_pkg/aris_pkg)** · Helped integrate the arm, vision and ordering interface over ROS 2. [Package contribution](https://github.com/addinedu-advance-3rd/aris-repo-4/commit/ca98009)
+
+</details>
+
+---
+
+<p align="center">
+  <a href="https://github.com/users/KIM-WAN-TAE/projects/1/views/1">Project index</a>
+  &nbsp; · &nbsp; <a href="https://github.com/users/KIM-WAN-TAE/projects/1/views/3">Verified work</a>
+  &nbsp; · &nbsp; <a href="https://github.com/users/KIM-WAN-TAE/projects/1/views/4">Next experiments</a>
+</p>
