@@ -1,75 +1,70 @@
 <h1 align="center">Wan Tae Kim</h1>
+
 <p align="center">
   <strong>Robotics Software Engineer</strong><br>
-  Robot Learning &nbsp; · &nbsp; Manipulation &nbsp; · &nbsp; Autonomous Driving
+  Robot Learning · Manipulation · Autonomous Driving · 3D Perception
 </p>
 
-## ROBOTIS · Internship
+This profile is organized by project category. Each repository keeps its own
+runtime, experiments, and reproduction instructions.
 
-<table>
-<thead><tr><th align="left" width="225">Repository</th><th align="left" width="480">Focus</th><th width="104">Docs</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/sg2-screw-insertion"><strong>SG2 screw insertion</strong></a></td><td>Relative teleoperation and policy timing</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/sg2-screw-insertion/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/f2-screw-insertion"><strong>F2 screw insertion</strong></a></td><td>11 drill paths with a shared 20 mm stroke</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/f2-screw-insertion/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1"><strong>K1 FetchMan + XR-1</strong></a></td><td>Walking and two-arm box handling in MuJoCo</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1/blob/main/README.en.md">Guide ↗</a></td></tr>
-</tbody>
-</table>
+## Robot manipulation and learning
 
-[Seven engineering notes](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)　·　[Project board](https://github.com/users/KIM-WAN-TAE/projects/1/views/5)　·　[Open-source contribution](https://github.com/ROBOTIS-GIT/docs/pull/136)
+| Repository | Focus |
+| --- | --- |
+| [k1-mujoco-fetchman-xr1](https://github.com/KIM-WAN-TAE/k1-mujoco-fetchman-xr1) | FetchMan locomotion and XR-1 bimanual box handling in MuJoCo |
+| [k1-mujoco-water-pouring](https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring) | Bimanual water-pouring simulation with PPO and DAPG |
+| [dual-arm-act-packing](https://github.com/KIM-WAN-TAE/dual-arm-act-packing) | ACT imitation learning for dual-arm packing |
+| [soomac2.0](https://github.com/KIM-WAN-TAE/soomac2.0) | RGB-D grasp-pose estimation for blocks and tools |
 
-## Robotics and AI
+## Robot operation and teleoperation
 
-<table>
-<thead><tr><th align="left" width="225">Repository</th><th align="left" width="480">Focus</th><th width="104">Docs</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/dual-arm-act-packing"><strong>Dual-arm packing</strong></a></td><td>ACT imitation learning on hardware</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring"><strong>K1 water pouring</strong></a></td><td>Bimanual control in MuJoCo</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/k1-mujoco-water-pouring/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/soomac2.0"><strong>SooMAC</strong></a></td><td>RGB-D grasp poses for blocks and tools</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/ros2-tool-assistant"><strong>Tool assistant</strong></a></td><td>Language commands for ROS 2</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/ros2-tool-assistant/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/gemma-lora-gguf"><strong>Gemma 3 guide</strong></a></td><td>LoRA training and GGUF export</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/gemma-lora-gguf/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/addinedu-advance-3rd/aris-repo-4"><strong>Aris</strong></a></td><td>ROS 2 ice cream robot · Team project</td><td align="center"><a href="https://github.com/addinedu-advance-3rd/aris-repo-4/tree/main/aris_pkg/aris_pkg">Code ↗</a></td></tr>
-</tbody>
-</table>
+| Repository | Focus |
+| --- | --- |
+| [f2-screw-insertion](https://github.com/KIM-WAN-TAE/f2-screw-insertion) | F2 drill approach planning with 11 insertion paths |
+| [sg2-screw-insertion](https://github.com/KIM-WAN-TAE/sg2-screw-insertion) | SG2 relative teleoperation and TT-RTC timing |
+| [ros2-tool-assistant](https://github.com/KIM-WAN-TAE/ros2-tool-assistant) | Korean voice/web commands translated into ROS 2 actions |
 
-## Autonomous driving · MACARON
+`f2-screw-insertion` and `sg2-screw-insertion` share the `waypoint_telep`
+foundation, but retain separate robot-specific adapters and configuration.
 
-Vision team · 5th of 42 teams in qualifying · 2024 finalist
+## Autonomous driving and perception
 
-<table>
-<thead><tr><th align="left" width="225">Repository</th><th align="left" width="480">Focus</th><th width="104">Docs</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/lidar-cone-tracking"><strong>Cone tracking</strong></a></td><td>LiDAR path planning with one visible boundary</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/lidar-cone-tracking/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion"><strong>Sensor fusion</strong></a></td><td>Camera, LiDAR, GPS and IMU</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/traffic-light-vision"><strong>Traffic light vision</strong></a></td><td>YOLO labels and HSV classification</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/main/README.en.md">Guide ↗</a></td></tr>
-<tr><td><a href="https://github.com/KIM-WAN-TAE/ros-traffic-light-mission"><strong>Intersection decisions</strong></a></td><td>Dual-camera signal tracking in ROS 1</td><td align="center"><a href="https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/blob/main/README.en.md">Guide ↗</a></td></tr>
-</tbody>
-</table>
+| Repository | Focus |
+| --- | --- |
+| [autonomous-driving-sensor-fusion](https://github.com/KIM-WAN-TAE/autonomous-driving-sensor-fusion) | Camera, LiDAR, GPS, and IMU synchronization and fusion |
+| [lidar-cone-tracking](https://github.com/KIM-WAN-TAE/lidar-cone-tracking) | Cone-boundary tracking and path generation from LiDAR |
+| [traffic-light-vision](https://github.com/KIM-WAN-TAE/traffic-light-vision) | YOLO label conversion and HSV traffic-light classification |
+| [ros-traffic-light-mission](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission) | Dual-camera traffic-light state decisions in ROS 1 |
 
-<details>
-<summary><strong>Awards and research</strong> · 11 awards, 1 competition final and 2 first-author presentations</summary>
+## Generative AI and model tooling
 
-| Date | Event or organization | Result |
-| --- | --- | --- |
-| Aug 2026 | Accreditation Board for Engineering Education of Korea | **Minister of Education Award** |
-| Jul 2026 | Institute of Control, Robotics and Systems | **Undergraduate Paper Award** · [Dual-arm packaging research](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/main/README.en.md) |
-| Jun 2026 | Mechanical Engineering Capstone Design Fair | Top Excellence Award |
-| May 2026 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
-| Nov 2025 | [ZEUS Robot Challenge](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md) | **Minister of Trade, Industry and Energy Award** |
-| Nov 2025 | AIoT Capstone Design | Top Excellence Award |
-| Nov 2025 | Korean Society for Intellectual Property Education and Research | Outstanding Paper Award |
-| Jun 2025 | Robotic System Competition | **Grand Prize** |
-| Nov 2024 | International University Student Creative Vehicle Competition | Finalist · 5th of 42 in qualifying |
-| Dec 2023 | DACON News Article Layout Restoration Hackathon | Excellence Award · 5th of 120 |
-| Oct 2023 | Seoul Software Academy, Learning Mate | Excellence Award |
-| Nov 2021 | International University Student Creative Vehicle Competition | Silver Award |
+| Repository | Focus |
+| --- | --- |
+| [gemma-lora-gguf](https://github.com/KIM-WAN-TAE/gemma-lora-gguf) | Gemma 3 LoRA training, adapter merge, and GGUF export |
 
-**First-author presentations**
+## Archived or upstream repositories
 
-- 2026 · ACT and MoveIt 2 for dual-arm packaging · Institute of Control, Robotics and Systems
-- 2025 · Reinforcement learning for autonomous ship routing · ACK 2025
+These repositories are kept for history or upstream reference rather than as
+current portfolio projects.
 
-**Collaborative research** · Reducing hallucinations in on-premises language models for intellectual property cases.
+| Repository | Note |
+| --- | --- |
+| [ai_worker](https://github.com/KIM-WAN-TAE/ai_worker) | Fork |
+| [cyclo_intelligence](https://github.com/KIM-WAN-TAE/cyclo_intelligence) | Fork |
+| [docs](https://github.com/KIM-WAN-TAE/docs) | Fork |
+| [carla](https://github.com/KIM-WAN-TAE/carla) | Fork |
 
-</details>
+## Repositories that share code
 
-[All projects](https://github.com/users/KIM-WAN-TAE/projects/1/views/1)　·　[Verified work](https://github.com/users/KIM-WAN-TAE/projects/1/views/3)
+- `waypoint_telep` is intentionally maintained in the F2 and SG2 repositories
+  because the common planner is paired with different hardware adapters.
+- Common behavior should be changed in both implementations only when the
+  interface is compatible; robot-specific configuration stays local.
+- Exact duplicate files inside a single experiment are treated as generated
+  snapshots until their import and artifact paths are migrated.
+
+## Links
+
+- [ROBOTIS internship notes](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/ROBOTIS.md)
+- [All projects](https://github.com/users/KIM-WAN-TAE/projects/1/views/1)
