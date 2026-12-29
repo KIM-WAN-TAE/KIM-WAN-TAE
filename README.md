@@ -5,9 +5,11 @@
   <img alt="Wan Tae Kim · Robotics Software Engineer" src="media/profile.svg">
 </picture></p>
 
-### Physical AI · Imitation learning
+### Physical AI
 
-[Dual-arm packing][pack] — Raised ACT recording from **10 to 20 FPS** by reading actions and observations in parallel.
+**IL + RL** · First-author research\
+[Dual-arm packing][pack] — Doubled the recording rate for ACT imitation learning from **10 to 20 FPS** with parallel reads.\
+Autonomous ship routing — Built a reinforcement learning environment and compared route planning agents.
 
 ### Service robots · Robotics Bootcamp
 
