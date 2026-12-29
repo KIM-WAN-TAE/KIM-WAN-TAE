@@ -14,6 +14,10 @@
 
 <sub>왼쪽은 실물 장비 실험, 오른쪽은 MuJoCo에서 생성한 시범 동작입니다. 각 영상을 누르면 전체 데모와 실험 조건을 볼 수 있습니다.</sub>
 
+## 3D 인식과 파지 자세 추정
+
+[SooMAC 팀 프로젝트](https://github.com/KIM-WAN-TAE/soomac2.0)에서 블록의 윗면을 RANSAC으로 찾고, PCA 장축이 프레임마다 뒤집히지 않도록 카메라 기준으로 방향을 맞췄습니다. 공구는 마스크 양 끝의 모양을 비교해 손잡이와 날을 구분했습니다. [블록 검출 커밋](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [공구 방향 코드](https://github.com/KIM-WAN-TAE/soomac2.0/blob/zeus_wt/src/vision_node/vision_node/tool_detect.py)
+
 ## 자율주행 인지와 경로 계획
 
 MACARON 비전팀에서 카메라와 LiDAR를 활용해 신호등, 장애물, 라바콘을 인식하고 주행 판단에 연결했습니다.

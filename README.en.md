@@ -14,6 +14,10 @@ I build systems that connect perception to robot manipulation. On hardware, I wo
 
 <sub>Left, a physical grasping experiment. Right, a teacher demonstration replayed in MuJoCo. Open either preview for the full demo and evaluation conditions.</sub>
 
+## 3D perception and grasp poses
+
+For the [SooMAC team project](https://github.com/KIM-WAN-TAE/soomac2.0/blob/master/README.en.md), I fit block faces with RANSAC and aligned the PCA axis to a camera reference to prevent sign flips. For tools, I compared the two ends of each mask to distinguish handle from tip. [Block detection commit](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Tool orientation code](https://github.com/KIM-WAN-TAE/soomac2.0/blob/zeus_wt/src/vision_node/vision_node/tool_detect.py)
+
 ## Autonomous driving
 
 On the MACARON vision team, I worked on camera and LiDAR perception for traffic lights, obstacles and cone tracks.
